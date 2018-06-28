@@ -4,7 +4,7 @@
 
 Name:       %{?scl_prefix}nodejs-slide
 Version:    1.1.6
-Release:    2%{?dist}
+Release:    3%{?dist}
 Summary:    A flow control library that fits in a slideshow
 License:    ISC
 URL:        https://github.com/isaacs/slide-flow-control
@@ -13,7 +13,7 @@ BuildArch:  noarch
 %if 0%{?fedora} >= 19
 ExclusiveArch: %{nodejs_arches} noarch
 %else
-ExclusiveArch: %{ix86} x86_64 %{arm} noarch
+ExclusiveArch: %{nodejs_arches} noarch
 %endif
 
 BuildRequires:  %{?scl_prefix}nodejs-devel
@@ -38,6 +38,9 @@ cp -pr lib package.json %{buildroot}%{nodejs_sitelib}/slide
 %doc LICENSE README.md
 
 %changelog
+* Mon May 28 2018 Zuzana Svetlikova <zsvetlik@redhat.com> - 1.1.6-3
+- Resolves: RHBZ#1543198, rebuild for multiarch
+
 * Sun Feb 14 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 1.1.6-2
 - rebuilt
 
